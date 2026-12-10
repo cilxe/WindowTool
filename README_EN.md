@@ -19,8 +19,7 @@ It uses only the **Python standard library plus public Win32 APIs through ctypes
 | Method | Notes |
 |---|---|
 | Double-click `dist/WindowTool.exe` | Standalone executable, no Python required |
-| Double-click `启动 WindowTool.bat` | Detects local Python and runs `app.py` |
-| From source | `python app.py` (standard library only) |
+| From source | `python src/app.py` (standard library only) |
 
 It starts with **normal privileges** by default and does not trigger UAC.
 
@@ -120,7 +119,7 @@ Other notes:
 Settings are stored **next to the application**:
 
 - Packaged build: `dist/windowTool_settings.json`
-- Source build: `windowTool_settings.json` beside `app.py`
+- Source build: `windowTool_settings.json` beside `src/app.py`
 - Synced copy: `Z:/app-updater/windowTool_settings.json`
 
 The JSON file stores window state, anchors, hotkeys, language, theme and close behaviour. **It is not an activity log and screenshots are never saved.**
@@ -131,16 +130,16 @@ Migration: the older filename `WindowTool_setting` is renamed on first launch; t
 
 | File | Purpose |
 |---|---|
-| `app.py` | Main UI, tray, hotkey thread, action dispatch |
-| `windowctl.py` | Per-window effect state |
-| `darkmode.py` | Inverted dark overlay |
-| `rotation.py` | Rotation preview, GDI+ rendering and mouse mapping |
-| `winapi.py` | ctypes Win32 wrappers |
-| `settings.py` | Settings persistence and migration |
-| `i18n.py` | Chinese / English UI strings |
-| `hotkey_settings.py` | Hotkey recorder |
-| `ui_icons.py` / `ui_widgets.py` | Icons and UI components |
-| `make_icon.py` / `make_ui_icons.py` | Icon generators |
+| `src/app.py` | Main UI, tray, hotkey thread, action dispatch |
+| `src/windowctl.py` | Per-window effect state |
+| `src/darkmode.py` | Inverted dark overlay |
+| `src/rotation.py` | Rotation preview, GDI+ rendering and mouse mapping |
+| `src/winapi.py` | ctypes Win32 wrappers |
+| `src/settings.py` | Settings persistence and migration |
+| `src/i18n.py` | Chinese / English UI strings |
+| `src/hotkey_settings.py` | Hotkey recorder |
+| `src/ui_icons.py` / `src/ui_widgets.py` | Icons and UI components |
+| `src/make_icon.py` / `src/make_ui_icons.py` | Icon generators |
 | `dist/WindowTool.exe` | Packaged executable |
 
 Rebuild with:
@@ -149,13 +148,13 @@ Rebuild with:
 python -m PyInstaller --noconfirm --clean WindowTool.spec
 ```
 
-To regenerate the icons, install `pillow` and run `python make_icon.py`.
+To regenerate the icons, install `pillow` and run `python src/make_icon.py`.
 
 ---
 
 ## Icon and License
 
-`assets/icon.ico` and `assets/icon.png` are drawn programmatically by `make_icon.py` (a blue window with a red pushpin) and use no third-party assets. The author waives all copyright to the icon and releases it into the public domain under **CC0 1.0**; it may be used, modified and redistributed freely without attribution.
+`assets/icon.ico` and `assets/icon.png` are drawn programmatically by `src/make_icon.py` (a blue window with a red pushpin) and use no third-party assets. The author waives all copyright to the icon and releases it into the public domain under **CC0 1.0**; it may be used, modified and redistributed freely without attribution.
 
 The source code is released under the [MIT License](LICENSE). The CC0 icon license and the MIT source license are independent.
 

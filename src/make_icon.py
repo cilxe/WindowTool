@@ -6,7 +6,7 @@ redistribute under any license (dedicated to public domain / CC0).
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-OUT = Path(__file__).parent / "assets"
+OUT = Path(__file__).resolve().parent.parent / "assets"
 OUT.mkdir(exist_ok=True)
 
 # Work at 4x for smooth downsampling.

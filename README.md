@@ -19,8 +19,7 @@ Windows 窗口管理工具：置顶、画中画、矩形/手绘裁剪、暗黑�
 | 方式 | 说明 |
 |---|---|
 | 双击 `dist/WindowTool.exe` | 独立可执行文件，无需安装 Python |
-| 双击 `启动 WindowTool.bat` | 自动查找本机 Python 并运行 `app.py` |
-| 源码运行 | `python app.py`（只需 Python 标准库） |
+| 源码运行 | `python src/app.py`（只需 Python 标准库） |
 
 默认以**普通权限**启动，不会弹 UAC。
 
@@ -120,7 +119,7 @@ Windows 窗口管理工具：置顶、画中画、矩形/手绘裁剪、暗黑�
 设置保存在**软件所在目录**：
 
 - 打包版：`dist/windowTool_settings.json`
-- 源码版：`app.py` 同级的 `windowTool_settings.json`
+- 源码版：`src/app.py` 同级的 `windowTool_settings.json`
 - 同步副本：`Z:/app-updater/windowTool_settings.json`
 
 内容为 JSON，保存窗口状态、锚点、快捷键、语言、主题和关闭行为。**不记录操作历史，也不写日志。**
@@ -131,16 +130,16 @@ Windows 窗口管理工具：置顶、画中画、矩形/手绘裁剪、暗黑�
 
 | 文件 | 用途 |
 |---|---|
-| `app.py` | 主界面、托盘、热键线程、操作分发 |
-| `windowctl.py` | 每个窗口的效果状态管理 |
-| `darkmode.py` | 暗黑反色覆盖层 |
-| `rotation.py` | 旋转预览、GDI+ 渲染与鼠标坐标映射 |
-| `winapi.py` | ctypes Win32 封装 |
-| `settings.py` | 设置读写与迁移 |
-| `i18n.py` | 中英文界面文本 |
-| `hotkey_settings.py` | 快捷键录制窗口 |
-| `ui_icons.py` / `ui_widgets.py` | 图标与界面组件 |
-| `make_icon.py` / `make_ui_icons.py` | 图标生成脚本 |
+| `src/app.py` | 主界面、托盘、热键线程、操作分发 |
+| `src/windowctl.py` | 每个窗口的效果状态管理 |
+| `src/darkmode.py` | 暗黑反色覆盖层 |
+| `src/rotation.py` | 旋转预览、GDI+ 渲染与鼠标坐标映射 |
+| `src/winapi.py` | ctypes Win32 封装 |
+| `src/settings.py` | 设置读写与迁移 |
+| `src/i18n.py` | 中英文界面文本 |
+| `src/hotkey_settings.py` | 快捷键录制窗口 |
+| `src/ui_icons.py` / `src/ui_widgets.py` | 图标与界面组件 |
+| `src/make_icon.py` / `src/make_ui_icons.py` | 图标生成脚本 |
 | `dist/WindowTool.exe` | 打包产物 |
 
 如需自行构建：
@@ -149,13 +148,13 @@ Windows 窗口管理工具：置顶、画中画、矩形/手绘裁剪、暗黑�
 python -m PyInstaller --noconfirm --clean WindowTool.spec
 ```
 
-如需重新生成图标，先安装 `pillow` 再运行 `python make_icon.py`。
+如需重新生成图标，先安装 `pillow` 再运行 `python src/make_icon.py`。
 
 ---
 
 ## 图标与许可证
 
-`assets/icon.ico` 与 `assets/icon.png` 由 `make_icon.py` 程序化绘制（蓝色窗口 + 红色图钉），未使用第三方素材。作者放弃该图标的全部著作权，按 **CC0 1.0** 贡献到公有领域，可自由使用、修改和再分发，无需署名。
+`assets/icon.ico` 与 `assets/icon.png` 由 `src/make_icon.py` 程序化绘制（蓝色窗口 + 红色图钉），未使用第三方素材。作者放弃该图标的全部著作权，按 **CC0 1.0** 贡献到公有领域，可自由使用、修改和再分发，无需署名。
 
 源代码采用 [MIT License](LICENSE)，可自由使用、修改和分发（含商业用途），需保留版权声明与许可文本。图标的 CC0 与源代码的 MIT 相互独立。
 

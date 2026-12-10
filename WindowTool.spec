@@ -1,11 +1,14 @@
 # -*- mode: python ; coding: utf-8 -*-
+from pathlib import Path
 
+ROOT = Path(SPECPATH)
+ICON = ROOT / "assets" / "icon.ico"
 
 a = Analysis(
-    ['E:/Workplace/WorkbuddyAI/2026-11-27-19-57-13/WindowTool/app.py'],
-    pathex=[],
+    [str(ROOT / "src" / "app.py")],
+    pathex=[str(ROOT / "src")],
     binaries=[],
-    datas=[('E:/Workplace/WorkbuddyAI/2026-11-27-19-57-13/WindowTool/assets/icon.ico', 'assets')],
+    datas=[(str(ICON), "assets")],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -22,7 +25,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='WindowTool',
+    name="WindowTool",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -35,5 +38,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['E:/Workplace/WorkbuddyAI/2026-11-27-19-57-13/WindowTool/assets/icon.ico'],
+    icon=[str(ICON)],
 )
