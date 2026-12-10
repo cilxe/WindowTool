@@ -1,5 +1,9 @@
 # WindowTool
 
+<p align="center">
+  <img src="assets/icon.png" alt="WindowTool 图标" width="96" />
+</p>
+
 Windows 窗口管理工具：置顶、画中画、矩形/手绘裁剪、暗黑界面、点击穿透、夜间压暗、窗口旋转。
 
 仅使用 **Python 标准库 + ctypes 调用公开 Win32 API**；不注入其它进程、不改内存、不挂钩子到目标进程，也不依赖网络服务或第三方软件的激活机制。

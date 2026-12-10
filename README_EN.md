@@ -1,5 +1,9 @@
 # WindowTool
 
+<p align="center">
+  <img src="assets/icon.png" alt="WindowTool icon" width="96" />
+</p>
+
 A Windows window manager: always-on-top, picture-in-picture, rectangular / freeform crop, dark interface, click-through, night dim and window rotation.
 
 It uses only the **Python standard library plus public Win32 APIs through ctypes**. It does not inject code, patch memory, install hooks in other processes, or depend on network services or activation mechanisms from other software.
