@@ -141,7 +141,6 @@ Windows 窗口管理工具：置顶、画中画、矩形/手绘裁剪、暗黑�
 | `hotkey_settings.py` | 快捷键录制窗口 |
 | `ui_icons.py` / `ui_widgets.py` | 图标与界面组件 |
 | `make_icon.py` / `make_ui_icons.py` | 图标生成脚本 |
-| `*_test.py` | 回归测试 |
 | `dist/WindowTool.exe` | 打包产物 |
 
 如需自行构建：
@@ -150,18 +149,7 @@ Windows 窗口管理工具：置顶、画中画、矩形/手绘裁剪、暗黑�
 python -m PyInstaller --noconfirm --clean WindowTool.spec
 ```
 
-仓库可以不包含二进制图标；若 `assets/icon.ico` 缺失，先安装 `pillow` 再运行 `python make_icon.py` 生成。
-
----
-
-## 测试
-
-共 **33 个回归测试脚本**，覆盖裁剪、旋转、暗黑跟随、离屏拖回、托盘、语言、主题、设置路径等。测试只在自建窗口上运行：
-
-- `WINTOOL_TEST_HIDDEN=1`：在创建控件前隐藏主窗口，避免闪现。
-- `WINTOOL_TEST_OFFSCREEN=1`：exe 测试使用屏幕外窗口，不遮挡前台。
-- 测试结束会恢复启动前的前台窗口，不抢用户焦点。
-- 单实例互斥名带测试后缀，不会误判用户正在运行的实例。
+如需重新生成图标，先安装 `pillow` 再运行 `python make_icon.py`。
 
 ---
 

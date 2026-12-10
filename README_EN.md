@@ -141,7 +141,6 @@ Migration: the older filename `WindowTool_setting` is renamed on first launch; t
 | `hotkey_settings.py` | Hotkey recorder |
 | `ui_icons.py` / `ui_widgets.py` | Icons and UI components |
 | `make_icon.py` / `make_ui_icons.py` | Icon generators |
-| `*_test.py` | Regression tests |
 | `dist/WindowTool.exe` | Packaged executable |
 
 Rebuild with:
@@ -150,17 +149,7 @@ Rebuild with:
 python -m PyInstaller --noconfirm --clean WindowTool.spec
 ```
 
-Binary icons may be omitted from the repository. If `assets/icon.ico` is missing, install `pillow` and run `python make_icon.py`.
-
----
-
-## Tests
-
-There are **33 regression test scripts** covering crop, rotation, dark follow, off-screen drag-back, tray, language, theme, settings paths and more. Tests only use scratch windows:
-
-- `WINTOOL_TEST_HIDDEN=1` hides the main window before widgets are created.
-- `WINTOOL_TEST_OFFSCREEN=1` keeps exe-test windows off-screen and does not cover the foreground.
-- Tests restore the original foreground window and use suffixed mutex names, so they never disturb a running user instance.
+To regenerate the icons, install `pillow` and run `python make_icon.py`.
 
 ---
 
