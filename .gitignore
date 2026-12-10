@@ -1,0 +1,21 @@
+# Build artifacts
+build/
+build_*/
+dist/
+*.spec
+!WindowTool.spec
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+
+# Runtime-generated state / user config
+settings.json
+*.bmp
+
+# Editor / OS files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
